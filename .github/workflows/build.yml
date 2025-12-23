@@ -1,0 +1,27 @@
+name: Build Memory Lane
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build_windows:
+    name: Build Windows VST3
+    runs-on: windows-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Configure CMake
+      run: cmake -B build
+
+    - name: Build
+      run: cmake --build build --config Release
+
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: MemoryLane-Windows-VST3
+        path: build/MemoryLane_artefacts/Release/VST3/MemoryLane.vst3
