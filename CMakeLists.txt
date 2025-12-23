@@ -1,7 +1,11 @@
 cmake_minimum_required(VERSION 3.15)
 project(MemoryLane VERSION 1.0.0)
 
-# JUCE 프레임워크 다운로드 (자동)
+# [핵심 수정] C++ 표준을 17로 강제 설정 (JUCE는 C++17 이상 권장)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# JUCE 프레임워크 다운로드
 include(FetchContent)
 FetchContent_Declare(
     JUCE
