@@ -1,0 +1,4 @@
+Builds/
+JuceLibraryCode/
+*.jucer
+.DS_Store
