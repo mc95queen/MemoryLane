@@ -1,27 +1,28 @@
-name: Build Memory Lane
+name: Build VST3 for Windows
 
 on:
   push:
-    branches: [ main ]
-  workflow_dispatch:
+    branches: [ main, master ] # main 또는 master 브랜치에 푸시하면 작동
 
 jobs:
-  build_windows:
-    name: Build Windows VST3
+  build-windows:
     runs-on: windows-latest
     
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
-    - name: Configure CMake
-      run: cmake -B build
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v2
 
-    - name: Build
-      run: cmake --build build --config Release
+    - name: Build VST3
+      # Projucer가 만든 윈도우용 솔루션 파일을 찾아 빌드합니다.
+      # Configuration=Release로 설정하여 최적화된 버전을 만듭니다.
+      run: msbuild Builds/VisualStudio2022/Prism.sln /p:Configuration=Release /p:Platform=x64
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: MemoryLane-Windows-VST3
-        path: build/MemoryLane_artefacts/Release/VST3/MemoryLane.vst3
+        name: Prism-Windows-VST3
+        # 빌드된 VST3 파일이 생성되는 경로 (보통 이 경로에 생깁니다)
+        path: Builds/VisualStudio2022/x64/Release/VST3/**
